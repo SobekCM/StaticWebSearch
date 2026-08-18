@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StaticWebSearch.Core/StaticWebSearch.Core.csproj" />
+    <Project Path="src/StaticWebSearch.Indexer/StaticWebSearch.Indexer.csproj" />
+    <Project Path="src/StaticWebSearch.SearchApi/StaticWebSearch.SearchApi.csproj" />
+  </Folder>
+</Solution>
