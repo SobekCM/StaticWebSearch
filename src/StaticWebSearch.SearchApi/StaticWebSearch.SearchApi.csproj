@@ -4,6 +4,16 @@
     <ProjectReference Include="..\StaticWebSearch.Core\StaticWebSearch.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Tells systemd when the app is ready on Linux (Type=notify); does nothing on Windows / IIS -->
+    <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Never in a build: the server keeps its own settings -->
+    <Content Update="appsettings.Development.json" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

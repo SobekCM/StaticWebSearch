@@ -4,6 +4,9 @@ using StaticWebSearch.Core.Solr;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// On Linux the API runs as a systemd service (Type=notify) behind nginx; this does nothing anywhere else.
+builder.Host.UseSystemd();
+
 builder.Services.Configure<SolrOptions>(builder.Configuration.GetSection("Solr"));
 builder.Services.AddSingleton(sp => sp.GetRequiredService<IOptions<SolrOptions>>().Value);
 builder.Services.AddHttpClient<SolrSearchClient>();
