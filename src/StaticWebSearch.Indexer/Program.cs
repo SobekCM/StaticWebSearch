@@ -103,8 +103,14 @@ if (dryRun)
     return 0;
 }
 
-using var http = new HttpClient();
-var solrOptions = new SolrOptions { BaseUrl = solrUrl!, Username = solrUsername, Password = solrPassword };
+var solrOptions = new SolrOptions
+{
+    BaseUrl = solrUrl!,
+    Username = solrUsername,
+    Password = solrPassword,
+    CertificateSha256 = config["Solr:CertificateSha256"],
+};
+using var http = new HttpClient(SolrHttp.CreateHandler(solrOptions));
 var indexClient = new SolrIndexClient(http, solrOptions);
 
 Console.WriteLine($"Solr: {solrUrl}");

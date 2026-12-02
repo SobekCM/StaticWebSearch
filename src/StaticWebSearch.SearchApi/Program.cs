@@ -9,7 +9,8 @@ builder.Host.UseSystemd();
 
 builder.Services.Configure<SolrOptions>(builder.Configuration.GetSection("Solr"));
 builder.Services.AddSingleton(sp => sp.GetRequiredService<IOptions<SolrOptions>>().Value);
-builder.Services.AddHttpClient<SolrSearchClient>();
+builder.Services.AddHttpClient<SolrSearchClient>()
+    .ConfigurePrimaryHttpMessageHandler(sp => SolrHttp.CreateHandler(sp.GetRequiredService<SolrOptions>()));
 
 var allowedOrigins = builder.Configuration.GetSection("AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(options =>

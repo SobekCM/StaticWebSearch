@@ -21,6 +21,15 @@ public sealed class SolrOptions
     public string? Username { get; init; }
     public string? Password { get; init; }
 
+    /// <summary>
+    /// Optional SHA-256 fingerprint of Solr's own certificate (hex; colons and spaces are ignored).
+    /// Leave empty when Solr's certificate passes the normal checks. When set, a certificate that
+    /// fails only the chain check is still accepted if it is exactly this certificate (see
+    /// SolrHttp.CreateHandler) - for a self-signed certificate that the platform's checks refuse,
+    /// such as .NET on Linux refusing one marked as a CA that may not sign certificates.
+    /// </summary>
+    public string? CertificateSha256 { get; init; }
+
     public AuthenticationHeaderValue? ToAuthorizationHeader()
     {
         if (string.IsNullOrEmpty(Username) || string.IsNullOrEmpty(Password))
